@@ -1,0 +1,59 @@
+import type { Certification, Education as EducationItem } from "@/lib/types";
+import { Reveal } from "./Reveal";
+import { Section } from "./Section";
+
+export function Education({
+  education,
+  certifications,
+}: {
+  education: EducationItem[];
+  certifications: Certification[];
+}) {
+  const schools = [...education].sort((a, b) => a.order - b.order);
+  const certs = [...certifications].sort((a, b) => a.order - b.order);
+
+  return (
+    <Section
+      id="formation"
+      index="05"
+      eyebrow="Formation"
+      title="Diplômes & certifications"
+      className="border-b border-line"
+    >
+      <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+        <div>
+          <h3 className="eyebrow">Parcours académique</h3>
+          <ol className="mt-6 space-y-8">
+            {schools.map((item, i) => (
+              <li key={`${item.school}-${i}`} className="border-l-2 border-rose-soft pl-6">
+                <p className="eyebrow text-rose">{item.period}</p>
+                <h4 className="mt-2 font-display text-xl">{item.school}</h4>
+                <p className="mt-1.5 text-ink-soft">{item.degree}</p>
+                {item.details ? <p className="mt-2 text-sm text-muted">{item.details}</p> : null}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div>
+          <h3 className="eyebrow">Certifications</h3>
+          <ul className="mt-6 space-y-3">
+            {certs.map((cert, i) => (
+              <Reveal key={`${cert.name}-${i}`} delay={i * 50}>
+                <li className="card flex items-center justify-between gap-4 px-5 py-4">
+                  <div>
+                    <p className="font-medium">{cert.name}</p>
+                    <p className="text-sm text-muted">{cert.issuer}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-line bg-surface-2 px-3 py-1 text-xs text-ink-soft">
+                    {cert.year}
+                  </span>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
+  );
+}

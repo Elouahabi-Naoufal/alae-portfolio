@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (toggle on <html class="dark">) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ───────────────────────────────────────────────
+   A refined "rose & plum" palette: warm blush paper, deep plum ink,
+   dusty rose as the principal accent, plum as the secondary voice,
+   and a muted gold for hairline rules. Feminine, but engineered. */
+:root {
+  --bg: #fbf7f5;
+  --surface: #ffffff;
+  --surface-2: #f6eef0;
+  --ink: #2b2129;
+  --ink-soft: #5f5158;
+  --muted: #8c7d84;
+  --rose: #b1557a;
+  --rose-soft: #e9c3d2;
+  --plum: #5c3a5e;
+  --gold: #b98a4b;
+  --line: #efe1e3;
+  --line-strong: #e2cfd3;
+}
+
+.dark {
+  --bg: #161014;
+  --surface: #1e161b;
+  --surface-2: #251b21;
+  --ink: #f2e8ec;
+  --ink-soft: #d3c4ca;
+  --muted: #a5959d;
+  --rose: #e9a7c2;
+  --rose-soft: #5a2f45;
+  --plum: #c9aad0;
+  --gold: #d8b07a;
+  --line: #31252c;
+  --line-strong: #3f2f38;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-plum: var(--plum);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--rose) 28%, transparent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ── Utilities ───────────────────────────────────────────────── */
+
+/* Page container */
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Elegant uppercase eyebrow label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Display italic accent */
+.serif-italic {
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+/* Soft hairline gradient rule */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+  border: 0;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+/* Scroll-reveal animation (JS adds .in) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Shimmer for loading skeletons */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: 0.5rem;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ink) 6%, transparent), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+/* Soft hero glow */
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 78% 12%, color-mix(in oklab, var(--rose) 20%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 12% 30%, color-mix(in oklab, var(--plum) 14%, transparent), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .skeleton::after {
+    animation: none;
+  }
+}
