@@ -94,7 +94,15 @@ export function Hero({ profile }: { profile: Profile }) {
               <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-rose-soft/40 blur-2xl" aria-hidden />
               <div className="aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line-strong bg-surface">
                 {profile.photo ? (
-                  <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
+                  <img
+                    src={profile.photo}
+                    alt={
+                      profile.photoAlt ||
+                      `Portrait d'${profile.name}, ${profile.title.toLowerCase()}`
+                    }
+                    title={profile.photoTitle || `${profile.name} — ${profile.title}`}
+                    className="h-full w-full object-cover"
+                  />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-surface-2 to-surface">
                     <span className="font-display text-6xl text-rose/70">{initials}</span>
@@ -103,6 +111,9 @@ export function Hero({ profile }: { profile: Profile }) {
                 )}
               </div>
             </div>
+            {profile.photo && profile.photoCaption ? (
+              <p className="mt-4 text-center text-xs text-muted">{profile.photoCaption}</p>
+            ) : null}
           </Reveal>
         </div>
       </div>

@@ -13,6 +13,10 @@ export interface Profile {
   softSkills: string[];
   /** Optional image URL (left empty until provided). */
   photo: string;
+  /** SEO metadata for the portrait, editable in PocketBase. */
+  photoAlt: string;
+  photoTitle: string;
+  photoCaption: string;
 }
 
 export interface Experience {
@@ -48,6 +52,8 @@ export interface Project {
   repo: string;
   github: string;
   coverImage?: string;
+  coverImageAlt: string;
+  coverImageCaption: string;
   images: string[];
   order: number;
 }

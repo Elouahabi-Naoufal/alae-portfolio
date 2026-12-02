@@ -21,7 +21,10 @@
       "Leadership",
       "Écoute active"
     ],
-    "photo": ""
+    "photo": "",
+    "photoAlt": "Portrait d’Alae Moussa Laachiri, élève ingénieure en intelligence artificielle et sciences des données",
+    "photoTitle": "Alae Moussa Laachiri — Ingénieure IA & Data Science",
+    "photoCaption": "Alae Moussa Laachiri · Tanger"
   },
   "experience": [
     {
@@ -86,6 +89,8 @@
       "link": "",
       "repo": "",
       "github": "",
+      "coverImageAlt": "",
+      "coverImageCaption": "",
       "images": [],
       "order": 1
     },
@@ -120,6 +125,8 @@
       "link": "",
       "repo": "",
       "github": "",
+      "coverImageAlt": "",
+      "coverImageCaption": "",
       "images": [],
       "order": 2
     },
@@ -153,6 +160,8 @@
       "link": "",
       "repo": "",
       "github": "",
+      "coverImageAlt": "",
+      "coverImageCaption": "",
       "images": [],
       "order": 3
     },
@@ -186,12 +195,16 @@
       "link": "",
       "repo": "",
       "github": "",
+      "coverImageAlt": "",
+      "coverImageCaption": "",
       "images": [],
       "order": 4
     }
   ],
   "articles": [],
-  "cvs": {},
+  "cvs": {
+    "fr": "https://pal.naoufalelouahabi.com/api/files/cvs/9q7ij32t74z1n36/naoufal_elouahabi_cv_vawn6ned3u.pdf"
+  },
   "skills": [
     {
       "category": "Programmation & Analyse de données",

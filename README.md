@@ -70,6 +70,27 @@ PB_URL=https://pal.naoufalelouahabi.com npm run sync   # régénère le snapshot
 Les images (portrait, captures de projets) sont volontairement laissées vides et pourront être
 ajoutées via l'interface d'administration PocketBase.
 
+### Image et référencement
+
+Le portrait se gère dans la fiche `profile` :
+
+| Champ          | Rôle                                                                    |
+| -------------- | ----------------------------------------------------------------------- |
+| `photo`        | le fichier image (JPEG, PNG ou WebP)                                    |
+| `photoAlt`     | texte alternatif lu par Google Images et les lecteurs d'écran           |
+| `photoTitle`   | infobulle affichée au survol                                            |
+| `photoCaption` | légende visible sous le portrait                                        |
+
+La même image alimente `og:image`, `twitter:image` et le bloc JSON-LD `Person`, ce qui permet
+aux moteurs de recherche d'associer le portrait au nom. Les couvertures de projets disposent
+de `coverImageAlt` et `coverImageCaption`. Pour ajouter ces champs à une instance existante :
+
+```bash
+PB_URL=https://pal.naoufalelouahabi.com \
+PB_SUPERUSER_EMAIL=... PB_SUPERUSER_PASSWORD=... \
+node scripts/add-image-fields.mjs
+```
+
 ## Déploiement
 
 Voir [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).

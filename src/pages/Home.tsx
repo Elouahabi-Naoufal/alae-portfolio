@@ -2,13 +2,32 @@ import { Link } from "react-router-dom";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
 import { Reveal } from "@/components/Reveal";
-import { useContent, useSeo } from "@/lib/content-context";
+import { useContent, useJsonLd, useSeo } from "@/lib/content-context";
 
 export function Home() {
   const { data } = useContent();
+  const current = data?.content.profile;
   useSeo(
     "Alae Moussa Laachiri — Ingénieure IA & Data Science",
     "Projets d'Alae Moussa Laachiri : détection d'intrusions, data warehousing, big data génomique et IA générative.",
+    current?.photo,
+  );
+  useJsonLd(
+    "person-jsonld",
+    current
+      ? JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: current.name,
+          jobTitle: current.title,
+          description: current.tagline,
+          email: `mailto:${current.email}`,
+          address: { "@type": "PostalAddress", addressLocality: current.location },
+          url: "https://al.naoufalelouahabi.com",
+          sameAs: [current.github, current.linkedin].filter(Boolean),
+          ...(current.photo ? { image: current.photo } : {}),
+        })
+      : "",
   );
 
   if (!data) return null;

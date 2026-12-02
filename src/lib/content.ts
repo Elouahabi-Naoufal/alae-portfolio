@@ -64,6 +64,9 @@ function mapProfile(r: Rec): Profile {
     summary: str(r.summary),
     softSkills: arr(r.softSkills),
     photo: r.photo ? fileUrl(r as never, str(r.photo)) : "",
+    photoAlt: str(r.photoAlt),
+    photoTitle: str(r.photoTitle),
+    photoCaption: str(r.photoCaption),
   };
 }
 
@@ -105,6 +108,8 @@ function mapProject(r: Rec): Project {
     repo: str(r.repo),
     github: str(r.github),
     coverImage: oneFile("projects", r, "coverImage"),
+    coverImageAlt: str(r.coverImageAlt),
+    coverImageCaption: str(r.coverImageCaption),
     images: filesUrl("projects", r, "images"),
     order: num(r.order),
   };

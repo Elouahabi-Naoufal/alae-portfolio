@@ -10,6 +10,7 @@ export function AboutPage() {
   useSeo(
     "À propos — Alae Moussa Laachiri",
     "Parcours, expériences, compétences techniques, formation et langues d'Alae Moussa Laachiri.",
+    data?.content.profile.photo,
   );
 
   if (!data) return null;

@@ -45,6 +45,8 @@ const PROJECT_FIELDS = [
   boolf("published"),
   urlf("github"),
   { name: "coverImage", ...FILE_IMAGE },
+  text("coverImageAlt"),
+  text("coverImageCaption"),
   { name: "images", type: "file", required: false, maxSelect: 20, maxSize: 5242880, mimeTypes: ["image/jpeg", "image/png", "image/webp"] },
 ];
 

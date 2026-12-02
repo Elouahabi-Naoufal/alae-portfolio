@@ -40,6 +40,9 @@ const profile = {
   summary: profileRec.summary ?? "",
   softSkills: profileRec.softSkills ?? [],
   photo: fileUrl("profile", profileRec, profileRec.photo) ?? "",
+  photoAlt: profileRec.photoAlt ?? "",
+  photoTitle: profileRec.photoTitle ?? "",
+  photoCaption: profileRec.photoCaption ?? "",
 };
 
 const experience = (await list("experience", "sort=order")).map((r) => ({
@@ -75,6 +78,8 @@ const projects = (await list("projects", "sort=order")).map((r) => ({
   repo: r.repo ?? "",
   github: r.github ?? "",
   coverImage: fileUrl("projects", r, r.coverImage),
+  coverImageAlt: r.coverImageAlt ?? "",
+  coverImageCaption: r.coverImageCaption ?? "",
   images: fileList("projects", r, "images"),
   order: r.order ?? 0,
 }));

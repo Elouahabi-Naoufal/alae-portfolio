@@ -14,8 +14,26 @@ export function useContent() {
   return context;
 }
 
-/** Sets the document title and meta description for a route. */
-export function useSeo(title: string, description?: string) {
+/** Injects (or updates) a JSON-LD block so search engines can associate the portrait with the person. */
+export function useJsonLd(id: string, json: string) {
+  useEffect(() => {
+    if (!json) return;
+    let script = document.getElementById(id) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.id = id;
+      document.head.appendChild(script);
+    }
+    script.textContent = json;
+    return () => {
+      script?.remove();
+    };
+  }, [id, json]);
+}
+
+/** Sets the document title, description and social image for a route. */
+export function useSeo(title: string, description?: string, image?: string) {
   useEffect(() => {
     if (title) document.title = title;
     if (description) {
@@ -27,5 +45,20 @@ export function useSeo(title: string, description?: string) {
       }
       tag.setAttribute("content", description);
     }
-  }, [title, description]);
+    if (image) {
+      const tags: Array<[string, string]> = [
+        ["property", "og:image"],
+        ["name", "twitter:image"],
+      ];
+      for (const [attribute, key] of tags) {
+        let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
+        if (!tag) {
+          tag = document.createElement("meta");
+          tag.setAttribute(attribute, key);
+          document.head.appendChild(tag);
+        }
+        tag.setAttribute("content", image);
+      }
+    }
+  }, [title, description, image]);
 }
