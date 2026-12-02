@@ -50,15 +50,21 @@ Sans PocketBase joignable, le site s'affiche automatiquement à partir de `src/c
 
 ## Contenu (PocketBase)
 
-Collections publiques en lecture : `profile`, `experience`, `projects`, `skills`, `education`,
-`certifications`, `languages`.
+Collections publiques en lecture : `profile`, `experience`, `projects`, `articles`, `cvs`,
+`skills`, `education`, `certifications`, `languages`.
+
+Les projets suivent un **workflow de publication** (`published`) et disposent d'une page
+d'étude de cas (`/projet/:slug`). Les articles alimentent le blog (`/blog`, `/blog/:slug`),
+et la collection `cvs` alimente la page CV (`/cv`).
 
 Pour (re)générer le contenu :
 
 ```bash
 PB_URL=https://pal.naoufalelouahabi.com \
 PB_SUPERUSER_EMAIL=... PB_SUPERUSER_PASSWORD=... \
-node scripts/seed-pocketbase.mjs
+node scripts/seed-pocketbase.mjs       # collections CV (première fois)
+node scripts/extend-pocketbase.mjs     # articles + cvs + projets enrichis
+PB_URL=https://pal.naoufalelouahabi.com npm run sync   # régénère le snapshot hors ligne
 ```
 
 Les images (portrait, captures de projets) sont volontairement laissées vides et pourront être

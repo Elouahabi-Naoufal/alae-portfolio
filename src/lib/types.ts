@@ -26,17 +26,49 @@ export interface Experience {
 }
 
 export interface Project {
+  slug: string;
+  num: string;
   title: string;
   category: string;
+  org: string;
   period: string;
+  summary: string;
+  context: string;
   description: string;
   bullets: string[];
+  architecture: string;
+  features: string[];
+  metrics: string[];
+  approach: { title: string; body: string }[];
   tech: string[];
+  cover: string;
   featured: boolean;
+  published: boolean;
   link: string;
   repo: string;
+  github: string;
+  coverImage?: string;
+  images: string[];
   order: number;
 }
+
+export interface Article {
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  tags: string[];
+  category: string;
+  readingTime: string;
+  featured: boolean;
+  publishedAt: string;
+  seoTitle: string;
+  seoDescription: string;
+  projectSlug: string;
+  coverImage?: string;
+}
+
+export type CvFiles = { en?: string; fr?: string };
 
 export interface SkillGroup {
   category: string;
@@ -69,6 +101,8 @@ export interface PortfolioContent {
   profile: Profile;
   experience: Experience[];
   projects: Project[];
+  articles: Article[];
+  cvs: CvFiles;
   skills: SkillGroup[];
   education: Education[];
   certifications: Certification[];

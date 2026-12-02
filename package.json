@@ -8,12 +8,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "lint": "tsc --noEmit",
-    "seed": "node scripts/seed-pocketbase.mjs"
+    "seed": "node scripts/seed-pocketbase.mjs",
+    "sync": "node scripts/sync-content.mjs"
   },
   "dependencies": {
     "pocketbase": "^0.26.2",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.11",

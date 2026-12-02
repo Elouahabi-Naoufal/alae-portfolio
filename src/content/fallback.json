@@ -51,106 +51,245 @@
   ],
   "projects": [
     {
+      "slug": "systeme-de-detection-d-intrusions-reseau-en-temps-reel",
+      "num": "",
       "title": "Système de détection d'intrusions réseau en temps réel",
       "category": "Machine Learning · Deep Learning",
+      "org": "",
       "period": "Avr. – Juin 2026",
+      "summary": "",
+      "context": "",
       "description": "Détection d'intrusions sur un large corpus de trafic réseau, du feature engineering à l'architecture de streaming temps réel.",
       "bullets": [
         "Traitement de plus de 3,1 M de flux réseau du dataset CIC-IDS2017, feature engineering et sélection de variables.",
         "Développement de modèles Random Forest, XGBoost et CNN-BiLSTM, optimisation avec Optuna et interprétation avec SHAP.",
         "Conception d'une architecture temps réel avec Apache Kafka et Apache Spark."
       ],
-      "tech": ["Python", "XGBoost", "Random Forest", "CNN-BiLSTM", "PyTorch", "Optuna", "SHAP", "Kafka", "Spark"],
+      "architecture": "",
+      "features": [],
+      "metrics": [],
+      "approach": [],
+      "tech": [
+        "Python",
+        "XGBoost",
+        "Random Forest",
+        "CNN-BiLSTM",
+        "PyTorch",
+        "Optuna",
+        "SHAP",
+        "Kafka",
+        "Spark"
+      ],
+      "cover": "",
       "featured": true,
+      "published": true,
       "link": "",
       "repo": "",
+      "github": "",
+      "images": [],
       "order": 1
     },
     {
+      "slug": "data-warehousing-business-intelligence",
+      "num": "",
       "title": "Data Warehousing & Business Intelligence",
       "category": "Power BI · Snowflake",
+      "org": "",
       "period": "Mai – Juin 2026",
+      "summary": "",
+      "context": "",
       "description": "Conception d'un entrepôt de données analytique et d'une couche de restitution décisionnelle.",
       "bullets": [
         "Conception d'un data warehouse Snowflake en schéma en étoile et développement de transformations dbt et de pipelines ETL traitant plus de 20 000 enregistrements.",
         "Création de 10 dashboards Power BI et de plus de 50 KPI pour le suivi de la performance et l'aide à la décision."
       ],
-      "tech": ["Snowflake", "dbt", "ETL", "Power BI", "Modélisation dimensionnelle"],
+      "architecture": "",
+      "features": [],
+      "metrics": [],
+      "approach": [],
+      "tech": [
+        "Snowflake",
+        "dbt",
+        "ETL",
+        "Power BI",
+        "Modélisation dimensionnelle"
+      ],
+      "cover": "",
       "featured": true,
+      "published": true,
       "link": "",
       "repo": "",
+      "github": "",
+      "images": [],
       "order": 2
     },
     {
+      "slug": "analyse-distribuee-des-sequences-adn",
+      "num": "",
       "title": "Analyse distribuée des séquences ADN",
       "category": "Hadoop · MapReduce · K-means",
+      "org": "",
       "period": "Mai – Juin 2026",
+      "summary": "",
+      "context": "",
       "description": "Pipeline distribué d'analyse génomique à grande échelle sur un cluster Hadoop.",
       "bullets": [
         "Développement d'un pipeline MapReduce pour analyser les données du Human Microbiome Project (48 To, plus de 11 000 échantillons).",
         "Implémentation de l'extraction de k-mers, de l'alignement Smith-Waterman et d'un K-Means distribué."
       ],
-      "tech": ["Hadoop", "MapReduce", "K-Means", "Smith-Waterman"],
+      "architecture": "",
+      "features": [],
+      "metrics": [],
+      "approach": [],
+      "tech": [
+        "Hadoop",
+        "MapReduce",
+        "K-Means",
+        "Smith-Waterman"
+      ],
+      "cover": "",
       "featured": true,
+      "published": true,
       "link": "",
       "repo": "",
+      "github": "",
+      "images": [],
       "order": 3
     },
     {
+      "slug": "el-data-pipeline",
+      "num": "",
       "title": "EL Data Pipeline",
       "category": "Airbyte · MinIO · Airflow",
+      "org": "",
       "period": "2026",
+      "summary": "",
+      "context": "",
       "description": "Architecture d'extraction-chargement conteneurisée et orchestrée de bout en bout.",
       "bullets": [
         "Conception d'une architecture EL conteneurisée avec Docker, Airbyte et MinIO.",
         "Orchestration des pipelines via Apache Airflow."
       ],
-      "tech": ["Docker", "Airbyte", "MinIO", "Apache Airflow"],
+      "architecture": "",
+      "features": [],
+      "metrics": [],
+      "approach": [],
+      "tech": [
+        "Docker",
+        "Airbyte",
+        "MinIO",
+        "Apache Airflow"
+      ],
+      "cover": "",
       "featured": false,
+      "published": true,
       "link": "",
       "repo": "",
+      "github": "",
+      "images": [],
       "order": 4
     }
   ],
+  "articles": [],
+  "cvs": {},
   "skills": [
     {
       "category": "Programmation & Analyse de données",
-      "items": ["Python", "SQL", "pandas", "NumPy"],
+      "items": [
+        "Python",
+        "SQL",
+        "pandas",
+        "NumPy"
+      ],
       "order": 1
     },
     {
       "category": "Machine Learning & Data Science",
-      "items": ["scikit-learn", "XGBoost", "Random Forest", "K-Means", "Feature engineering", "Optuna", "SHAP"],
+      "items": [
+        "scikit-learn",
+        "XGBoost",
+        "Random Forest",
+        "K-Means",
+        "Feature engineering",
+        "Optuna",
+        "SHAP"
+      ],
       "order": 2
     },
     {
       "category": "Deep Learning & NLP",
-      "items": ["PyTorch", "CNN", "LSTM", "Bi-LSTM", "TF-IDF", "NLP", "NLTK"],
+      "items": [
+        "PyTorch",
+        "CNN",
+        "LSTM",
+        "Bi-LSTM",
+        "TF-IDF",
+        "NLP",
+        "NLTK"
+      ],
       "order": 3
     },
     {
       "category": "IA générative & LLM",
-      "items": ["RAG", "LLM", "LangChain", "Embeddings", "Prompt engineering", "Vector databases", "Semantic search"],
+      "items": [
+        "RAG",
+        "LLM",
+        "LangChain",
+        "Embeddings",
+        "Prompt engineering",
+        "Vector databases",
+        "Semantic search"
+      ],
       "order": 4
     },
     {
       "category": "Data Engineering & Big Data",
-      "items": ["Apache Airflow", "Airbyte", "dbt", "Spark", "Kafka", "Hadoop / MapReduce"],
+      "items": [
+        "Apache Airflow",
+        "Airbyte",
+        "dbt",
+        "Spark",
+        "Kafka",
+        "Hadoop / MapReduce"
+      ],
       "order": 5
     },
     {
       "category": "Data Warehouse & BI",
-      "items": ["Snowflake", "Modélisation dimensionnelle", "ETL / ELT", "Power BI"],
+      "items": [
+        "Snowflake",
+        "Modélisation dimensionnelle",
+        "ETL / ELT",
+        "Power BI"
+      ],
       "order": 6
     },
     {
       "category": "Bases de données",
-      "items": ["PostgreSQL", "MySQL", "Oracle", "MongoDB", "Cassandra", "Neo4j", "Redis", "Qdrant"],
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "Oracle",
+        "MongoDB",
+        "Cassandra",
+        "Neo4j",
+        "Redis",
+        "Qdrant"
+      ],
       "order": 7
     },
     {
       "category": "Développement & Outils",
-      "items": ["Docker", "Linux", "DVC", "MLflow", "GitHub", "CI/CD", "MLOps", "Microsoft Azure (notions)"],
+      "items": [
+        "Docker",
+        "Linux",
+        "DVC",
+        "MLflow",
+        "GitHub",
+        "CI/CD",
+        "MLOps",
+        "Microsoft Azure (notions)"
+      ],
       "order": 8
     }
   ],
@@ -171,16 +310,57 @@
     }
   ],
   "certifications": [
-    { "name": "Machine Learning", "issuer": "Duke University", "year": "2025", "order": 1 },
-    { "name": "Big Data", "issuer": "University of California San Diego", "year": "2025", "order": 2 },
-    { "name": "Python to Access Web Data", "issuer": "University of Michigan", "year": "2025", "order": 3 },
-    { "name": "NoSQL Databases", "issuer": "IBM", "year": "2025", "order": 4 },
-    { "name": "Agile Project Management", "issuer": "Google", "year": "2026", "order": 5 }
+    {
+      "name": "Machine Learning",
+      "issuer": "Duke University",
+      "year": "2025",
+      "order": 1
+    },
+    {
+      "name": "Big Data",
+      "issuer": "University of California San Diego",
+      "year": "2025",
+      "order": 2
+    },
+    {
+      "name": "Python to Access Web Data",
+      "issuer": "University of Michigan",
+      "year": "2025",
+      "order": 3
+    },
+    {
+      "name": "NoSQL Databases",
+      "issuer": "IBM",
+      "year": "2025",
+      "order": 4
+    },
+    {
+      "name": "Agile Project Management",
+      "issuer": "Google",
+      "year": "2026",
+      "order": 5
+    }
   ],
   "languages": [
-    { "name": "Français", "level": "Courant", "order": 1 },
-    { "name": "Anglais", "level": "Courant", "order": 2 },
-    { "name": "Espagnol", "level": "Débutant", "order": 3 },
-    { "name": "Arabe", "level": "Langue maternelle", "order": 4 }
+    {
+      "name": "Français",
+      "level": "Courant",
+      "order": 1
+    },
+    {
+      "name": "Anglais",
+      "level": "Courant",
+      "order": 2
+    },
+    {
+      "name": "Espagnol",
+      "level": "Débutant",
+      "order": 3
+    },
+    {
+      "name": "Arabe",
+      "level": "Langue maternelle",
+      "order": 4
+    }
   ]
 }

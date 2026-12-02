@@ -1,20 +1,27 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 import type { Theme } from "@/lib/hooks";
 
-const LINKS = [
-  { href: "#apropos", id: "apropos", label: "À propos" },
-  { href: "#experience", id: "experience", label: "Expérience" },
-  { href: "#projets", id: "projets", label: "Projets" },
-  { href: "#competences", id: "competences", label: "Compétences" },
-  { href: "#formation", id: "formation", label: "Formation" },
-  { href: "#contact", id: "contact", label: "Contact" },
+const SECTION_LINKS = [
+  { hash: "apropos", label: "À propos" },
+  { hash: "experience", label: "Expérience" },
+  { hash: "projets", label: "Projets" },
+  { hash: "competences", label: "Compétences" },
+  { hash: "formation", label: "Formation" },
+  { hash: "contact", label: "Contact" },
+];
+
+const PAGE_LINKS = [
+  { to: "/blog", label: "Écrits" },
+  { to: "/cv", label: "CV" },
 ];
 
 export function Nav({ name, theme, onToggleTheme }: { name: string; theme: Theme; onToggleTheme: () => void }) {
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -24,19 +31,21 @@ export function Nav({ name, theme, onToggleTheme }: { name: string; theme: Theme
   }, []);
 
   useEffect(() => {
-    const sections = LINKS.map((l) => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el);
+    if (pathname !== "/") {
+      setActive("");
+      return;
+    }
+    const sections = SECTION_LINKS.map((l) => document.getElementById(l.hash)).filter(
+      (el): el is HTMLElement => !!el,
+    );
     if (!sections.length) return;
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -51,6 +60,9 @@ export function Nav({ name, theme, onToggleTheme }: { name: string; theme: Theme
     .slice(0, 2)
     .join("");
 
+  const linkClass = (isActive: boolean) =>
+    `relative text-sm transition-colors ${isActive ? "text-rose" : "text-ink-soft hover:text-ink"}`;
+
   return (
     <header
       className={`sticky top-0 z-50 transition-colors ${
@@ -58,30 +70,29 @@ export function Nav({ name, theme, onToggleTheme }: { name: string; theme: Theme
       }`}
     >
       <nav className="wrap flex h-16 items-center justify-between md:h-20">
-        <a href="#top" className="flex items-center gap-3" aria-label={`${name} — accueil`}>
+        <Link to="/" className="flex items-center gap-3" aria-label={`${name} — accueil`}>
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-display text-sm text-bg">
             {initials}
           </span>
           <span className="hidden font-display text-lg sm:inline">{name}</span>
-        </a>
+        </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`relative text-sm transition-colors ${
-                active === link.id ? "text-rose" : "text-ink-soft hover:text-ink"
-              }`}
-            >
+        <div className="hidden items-center gap-7 md:flex">
+          {SECTION_LINKS.map((link) => (
+            <Link key={link.hash} to={`/#${link.hash}`} className={linkClass(active === link.hash)}>
               {link.label}
               <span
                 className={`absolute -bottom-1.5 left-0 h-px w-full origin-left bg-rose transition-transform ${
-                  active === link.id ? "scale-x-100" : "scale-x-0"
+                  active === link.hash ? "scale-x-100" : "scale-x-0"
                 }`}
                 aria-hidden
               />
-            </a>
+            </Link>
+          ))}
+          {PAGE_LINKS.map((link) => (
+            <Link key={link.to} to={link.to} className={linkClass(pathname.startsWith(link.to))}>
+              {link.label}
+            </Link>
           ))}
         </div>
 
@@ -94,12 +105,12 @@ export function Nav({ name, theme, onToggleTheme }: { name: string; theme: Theme
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
-          <a
-            href="#contact"
+          <Link
+            to="/#contact"
             className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5 md:inline-block"
           >
             Me contacter
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -115,15 +126,15 @@ export function Nav({ name, theme, onToggleTheme }: { name: string; theme: Theme
       {open ? (
         <div className="border-t border-line bg-bg md:hidden">
           <div className="wrap flex flex-col py-4">
-            {LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+            {[...SECTION_LINKS.map((l) => ({ to: `/#${l.hash}`, label: l.label })), ...PAGE_LINKS].map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
                 onClick={() => setOpen(false)}
                 className="border-b border-line py-3 text-lg text-ink-soft last:border-0 hover:text-rose"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

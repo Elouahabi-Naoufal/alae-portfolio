@@ -1,16 +1,17 @@
-import { About } from "@/components/About";
-import { Contact } from "@/components/Contact";
-import { Education } from "@/components/Education";
-import { ErrorState } from "@/components/ErrorState";
-import { Experience } from "@/components/Experience";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
-import { Languages } from "@/components/Languages";
+import { ErrorState } from "@/components/ErrorState";
 import { PageSkeleton } from "@/components/Loading";
 import { Nav } from "@/components/Nav";
-import { Projects } from "@/components/Projects";
-import { Skills } from "@/components/Skills";
-import { usePortfolio, useTheme } from "@/lib/hooks";
+import { ContentProvider, useContent } from "@/lib/content-context";
+import { useTheme } from "@/lib/hooks";
+import { Home } from "@/pages/Home";
+import { Blog } from "@/pages/Blog";
+import { Article } from "@/pages/Article";
+import { Project } from "@/pages/Project";
+import { Cv } from "@/pages/Cv";
+import { NotFound } from "@/pages/NotFound";
 
 function FallbackNotice({ onRetry }: { onRetry: () => void }) {
   return (
@@ -25,43 +26,62 @@ function FallbackNotice({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-export default function App() {
-  const { data, loading, error, reload } = usePortfolio();
-  const { theme, toggle } = useTheme();
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
 
-  const name = data?.content.profile.name ?? "Alae Moussa Laachiri";
+function Shell() {
+  const { data, loading, error, reload } = useContent();
+  const { theme, toggle } = useTheme();
+  const profile = data?.content.profile;
 
   return (
-    <div className="min-h-screen">
-      <a
-        href="#apropos"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
-      >
+    <div className="flex min-h-screen flex-col">
+      <ScrollToTop />
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-bg">
         Aller au contenu
       </a>
 
-      <Nav name={name} theme={theme} onToggleTheme={toggle} />
+      <Nav name={profile?.name ?? "Alae Moussa Laachiri"} theme={theme} onToggleTheme={toggle} />
 
-      <main>
+      <main id="main" className="flex-1">
         {loading && !data ? <PageSkeleton /> : null}
         {error && !data ? <ErrorState message={error} onRetry={reload} /> : null}
-
         {data ? (
           <>
             {data.source === "fallback" ? <FallbackNotice onRetry={reload} /> : null}
-            <Hero profile={data.content.profile} />
-            <About profile={data.content.profile} />
-            <Experience items={data.content.experience} />
-            <Projects items={data.content.projects} />
-            <Skills groups={data.content.skills} />
-            <Education education={data.content.education} certifications={data.content.certifications} />
-            <Languages items={data.content.languages} />
-            <Contact profile={data.content.profile} />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<Article />} />
+              <Route path="/projet/:slug" element={<Project />} />
+              <Route path="/cv" element={<Cv />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
           </>
         ) : null}
       </main>
 
       {data ? <Footer profile={data.content.profile} /> : null}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ContentProvider>
+      <Shell />
+    </ContentProvider>
   );
 }

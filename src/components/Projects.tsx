@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Project } from "@/lib/types";
 import { ArrowUpRight, GithubIcon } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -17,7 +18,7 @@ export function Projects({ items }: { items: Project[] }) {
     >
       <div className="grid gap-6 md:grid-cols-2">
         {sorted.map((project, i) => (
-          <Reveal key={project.title} delay={i * 70}>
+          <Reveal key={project.slug || project.title} delay={i * 70}>
             <article
               className={`card flex h-full flex-col p-7 transition-colors ${
                 project.featured ? "border-rose-soft" : ""
@@ -28,9 +29,13 @@ export function Projects({ items }: { items: Project[] }) {
                 <span className="text-xs text-muted">{project.period}</span>
               </div>
 
-              <h3 className="mt-4 font-display text-2xl leading-snug">{project.title}</h3>
-              {project.description ? (
-                <p className="mt-3 text-ink-soft">{project.description}</p>
+              <h3 className="mt-4 font-display text-2xl leading-snug">
+                <Link to={`/projet/${project.slug}`} className="transition-colors hover:text-rose">
+                  {project.title}
+                </Link>
+              </h3>
+              {project.summary || project.description ? (
+                <p className="mt-3 text-ink-soft">{project.summary || project.description}</p>
               ) : null}
 
               <ul className="mt-5 space-y-2.5">
@@ -53,30 +58,34 @@ export function Projects({ items }: { items: Project[] }) {
                 ))}
               </ul>
 
-              {project.link || project.repo ? (
-                <div className="mt-6 flex flex-wrap gap-4 border-t border-line pt-5 text-sm">
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1.5 text-rose hover:underline"
-                    >
-                      Voir le projet <ArrowUpRight width={15} height={15} />
-                    </a>
-                  ) : null}
-                  {project.repo ? (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1.5 text-ink-soft hover:text-rose"
-                    >
-                      <GithubIcon width={15} height={15} /> Code
-                    </a>
-                  ) : null}
-                </div>
-              ) : null}
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5 text-sm">
+                <Link
+                  to={`/projet/${project.slug}`}
+                  className="inline-flex items-center gap-1.5 font-medium text-rose hover:underline"
+                >
+                  Étude de cas <ArrowUpRight width={15} height={15} />
+                </Link>
+                {project.link ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1.5 text-ink-soft hover:text-rose"
+                  >
+                    Démo ↗
+                  </a>
+                ) : null}
+                {project.repo || project.github ? (
+                  <a
+                    href={project.repo || project.github}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1.5 text-ink-soft hover:text-rose"
+                  >
+                    <GithubIcon width={15} height={15} /> Code
+                  </a>
+                ) : null}
+              </div>
             </article>
           </Reveal>
         ))}

@@ -1,13 +1,16 @@
+import { Link } from "react-router-dom";
 import type { Profile } from "@/lib/types";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 
 const LINKS = [
-  { href: "#apropos", label: "À propos" },
-  { href: "#experience", label: "Expérience" },
-  { href: "#projets", label: "Projets" },
-  { href: "#competences", label: "Compétences" },
-  { href: "#formation", label: "Formation" },
-  { href: "#contact", label: "Contact" },
+  { to: "/#apropos", label: "À propos" },
+  { to: "/#experience", label: "Expérience" },
+  { to: "/#projets", label: "Projets" },
+  { to: "/#competences", label: "Compétences" },
+  { to: "/#formation", label: "Formation" },
+  { to: "/blog", label: "Écrits" },
+  { to: "/cv", label: "CV" },
+  { to: "/#contact", label: "Contact" },
 ];
 
 export function Footer({ profile }: { profile: Profile }) {
@@ -55,10 +58,10 @@ export function Footer({ profile }: { profile: Profile }) {
             <p className="eyebrow">Navigation</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
               {LINKS.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="text-ink-soft transition-colors hover:text-rose">
+                <li key={link.to}>
+                  <Link to={link.to} className="text-ink-soft transition-colors hover:text-rose">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -69,9 +72,7 @@ export function Footer({ profile }: { profile: Profile }) {
           <p>
             © {year} {profile.name}. Tous droits réservés.
           </p>
-          <p>
-            Conçu avec React, Vite, Tailwind CSS &amp; PocketBase.
-          </p>
+          <p>Conçu avec React, Vite, Tailwind CSS &amp; PocketBase.</p>
         </div>
       </div>
     </footer>
