@@ -14,22 +14,23 @@ export function useContent() {
   return context;
 }
 
-/** Injects (or updates) a JSON-LD block so search engines can associate the portrait with the person. */
-export function useJsonLd(id: string, json: string) {
+/** Adds the CMS-managed portrait to the existing Person JSON-LD block. */
+export function usePersonImage(image?: string) {
   useEffect(() => {
-    if (!json) return;
-    let script = document.getElementById(id) as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.id = id;
-      document.head.appendChild(script);
+    const script = document.getElementById("person-jsonld");
+    if (!script || !image) return;
+    const original = script.textContent;
+    try {
+      const data = JSON.parse(original || "{}");
+      data.image = image;
+      script.textContent = JSON.stringify(data);
+    } catch {
+      /* leave the static block untouched if it is malformed */
     }
-    script.textContent = json;
     return () => {
-      script?.remove();
+      script.textContent = original;
     };
-  }, [id, json]);
+  }, [image]);
 }
 
 /** Sets the document title, description and social image for a route. */
