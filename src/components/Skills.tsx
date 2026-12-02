@@ -8,7 +8,7 @@ export function Skills({ groups }: { groups: SkillGroup[] }) {
   return (
     <Section
       id="competences"
-      index="04"
+      index="03"
       eyebrow="Boîte à outils"
       title="Compétences techniques"
       intro="De la donnée brute au modèle et au tableau de bord — la chaîne complète."

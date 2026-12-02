@@ -6,7 +6,7 @@ export function Languages({ items }: { items: Language[] }) {
   const sorted = [...items].sort((a, b) => a.order - b.order);
 
   return (
-    <Section id="langues" index="06" eyebrow="Langues" title="Langues parlées" className="border-b border-line">
+    <Section id="langues" index="05" eyebrow="Langues" title="Langues parlées" className="border-b border-line">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {sorted.map((lang, i) => (
           <Reveal key={lang.name} delay={i * 60}>

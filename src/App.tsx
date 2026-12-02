@@ -7,9 +7,11 @@ import { Nav } from "@/components/Nav";
 import { ContentProvider, useContent } from "@/lib/content-context";
 import { useTheme } from "@/lib/hooks";
 import { Home } from "@/pages/Home";
+import { AboutPage } from "@/pages/AboutPage";
 import { Blog } from "@/pages/Blog";
 import { Article } from "@/pages/Article";
 import { Project } from "@/pages/Project";
+import { ContactPage } from "@/pages/ContactPage";
 import { Cv } from "@/pages/Cv";
 import { NotFound } from "@/pages/NotFound";
 
@@ -63,9 +65,11 @@ function Shell() {
             {data.source === "fallback" ? <FallbackNotice onRetry={reload} /> : null}
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/about" element={<AboutPage />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<Article />} />
               <Route path="/projet/:slug" element={<Project />} />
+              <Route path="/contact" element={<ContactPage />} />
               <Route path="/cv" element={<Cv />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

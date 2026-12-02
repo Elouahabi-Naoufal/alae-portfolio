@@ -10,7 +10,7 @@ export function Projects({ items }: { items: Project[] }) {
   return (
     <Section
       id="projets"
-      index="03"
+      index="01"
       eyebrow="Réalisations"
       title="Projets phares"
       intro="Des projets académiques menés de bout en bout, du traitement de la donnée à la mise en service."

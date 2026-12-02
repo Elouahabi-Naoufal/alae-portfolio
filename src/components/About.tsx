@@ -6,7 +6,7 @@ export function About({ profile }: { profile: Profile }) {
   const paragraphs = profile.summary.split(/\n\s*\n/).filter(Boolean);
 
   return (
-    <Section id="apropos" index="01" eyebrow="À propos" title="Profil & démarche" className="border-b border-line">
+    <Section id="apropos" index="01" eyebrow="À propos" title="Profil & démarche" as="h1" className="border-b border-line">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="space-y-5 md:col-span-7">
           {paragraphs.map((p, i) => (

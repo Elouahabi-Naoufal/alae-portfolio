@@ -15,14 +15,14 @@ export function Contact({ profile }: { profile: Profile }) {
       <div className="wrap py-20 md:py-28">
         <Reveal>
           <p className="eyebrow flex items-center gap-3">
-            <span className="text-rose">07</span>
+            <span className="text-rose">01</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden />
             Contact
           </p>
-          <h2 className="mt-4 font-display text-4xl leading-[0.98] md:text-6xl">
+          <h1 className="mt-4 font-display text-4xl leading-[0.98] md:text-6xl">
             Travaillons <br />
             <span className="serif-italic text-rose">ensemble.</span>
-          </h2>
+          </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-soft">
             Je recherche un stage de fin d'études (PFE) en IA, Data Science, Data Engineering ou BI à partir de
             février 2027. N'hésitez pas à me contacter — je serais ravie d'échanger.

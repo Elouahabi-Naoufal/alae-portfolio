@@ -10,6 +10,7 @@ export function Section({
   intro,
   children,
   className = "",
+  as = "h2",
 }: {
   id: string;
   index: string;
@@ -18,7 +19,9 @@ export function Section({
   intro?: string;
   children: ReactNode;
   className?: string;
+  as?: "h1" | "h2";
 }) {
+  const Heading = as;
   return (
     <section id={id} className={`scroll-mt-24 py-20 md:py-28 ${className}`}>
       <div className="wrap">
@@ -28,7 +31,7 @@ export function Section({
             <span className="h-px w-8 bg-line-strong" aria-hidden />
             {eyebrow}
           </p>
-          <h2 className="mt-4 font-display text-[2rem] leading-tight md:text-[2.75rem]">{title}</h2>
+          <Heading className="mt-4 font-display text-[2rem] leading-tight md:text-[2.75rem]">{title}</Heading>
           {intro ? <p className="mt-5 max-w-2xl text-lg text-ink-soft">{intro}</p> : null}
         </Reveal>
         <div className="mt-12">{children}</div>

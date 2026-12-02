@@ -3,14 +3,11 @@ import type { Profile } from "@/lib/types";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 
 const LINKS = [
-  { to: "/#apropos", label: "À propos" },
-  { to: "/#experience", label: "Expérience" },
-  { to: "/#projets", label: "Projets" },
-  { to: "/#competences", label: "Compétences" },
-  { to: "/#formation", label: "Formation" },
-  { to: "/blog", label: "Écrits" },
+  { to: "/", label: "Work" },
+  { to: "/about", label: "About" },
+  { to: "/blog", label: "Writing" },
+  { to: "/contact", label: "Contact" },
   { to: "/cv", label: "CV" },
-  { to: "/#contact", label: "Contact" },
 ];
 
 export function Footer({ profile }: { profile: Profile }) {

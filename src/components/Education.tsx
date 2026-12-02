@@ -15,7 +15,7 @@ export function Education({
   return (
     <Section
       id="formation"
-      index="05"
+      index="04"
       eyebrow="Formation"
       title="Diplômes & certifications"
       className="border-b border-line"

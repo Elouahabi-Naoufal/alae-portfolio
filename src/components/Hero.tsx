@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Profile } from "@/lib/types";
 import { ArrowDown, GithubIcon, LinkedinIcon, MailIcon, MapPinIcon } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -76,13 +77,13 @@ export function Hero({ profile }: { profile: Profile }) {
               >
                 Découvrir mes projets
               </a>
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-rose hover:text-rose"
               >
                 Me contacter
                 <ArrowDown width={16} height={16} />
-              </a>
+              </Link>
             </div>
           </Reveal>
         </div>
