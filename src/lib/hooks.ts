@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { loadPortfolio, type LoadResult } from "./content";
+import { loadPortfolio } from "./content";
+import type { PortfolioContent } from "./types";
 
 export interface PortfolioState {
   loading: boolean;
   error: string | null;
-  data: LoadResult | null;
+  data: PortfolioContent | null;
 }
 
 /** Load the portfolio content once, with a manual `reload` for retry. */
@@ -34,24 +35,46 @@ export function usePortfolio() {
 
 export type Theme = "light" | "dark";
 
-/** Light/dark theme with localStorage persistence. */
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
-    const saved = window.localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  });
+function systemTheme(): Theme {
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function savedTheme(): Theme | null {
+  if (typeof window === "undefined") return null;
+  const saved = window.localStorage.getItem("theme");
+  return saved === "light" || saved === "dark" ? saved : null;
+}
+
+/**
+ * Light/dark theme. A saved visitor choice wins; otherwise the CMS default
+ * applies, with `system` following the OS.
+ */
+export function useTheme(preferred: "system" | "light" | "dark" = "system") {
+  const [override, setOverride] = useState<Theme | null>(savedTheme);
+  const [system, setSystem] = useState<Theme>(systemTheme);
+
+  useEffect(() => {
+    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!media) return;
+    const onChange = () => setSystem(media.matches ? "dark" : "light");
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  const theme = override ?? (preferred === "system" ? system : preferred);
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
-    window.localStorage.setItem("theme", theme);
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#161014" : "#fbf7f5");
   }, [theme]);
 
-  return { theme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setOverride(next);
+    window.localStorage.setItem("theme", next);
+  };
+
+  return { theme, toggle };
 }

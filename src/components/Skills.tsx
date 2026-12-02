@@ -1,17 +1,25 @@
-import type { SkillGroup } from "@/lib/types";
+import type { Section as SectionRecord, SkillGroup } from "@/lib/types";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
-export function Skills({ groups }: { groups: SkillGroup[] }) {
+export function Skills({
+  groups,
+  section,
+  index,
+}: {
+  groups: SkillGroup[];
+  section: SectionRecord;
+  index: string;
+}) {
   const sorted = [...groups].sort((a, b) => a.order - b.order);
 
   return (
     <Section
       id="competences"
-      index="03"
-      eyebrow="Boîte à outils"
-      title="Compétences techniques"
-      intro="De la donnée brute au modèle et au tableau de bord — la chaîne complète."
+      index={index}
+      eyebrow={section.eyebrow}
+      title={section.title}
+      intro={section.intro}
       className="border-b border-line"
     >
       <div className="grid gap-6 md:grid-cols-2">

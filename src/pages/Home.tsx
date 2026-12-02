@@ -1,61 +1,46 @@
-import { Link } from "react-router-dom";
+import { CustomSection } from "@/components/CustomSection";
 import { Hero } from "@/components/Hero";
+import { NextStep } from "@/components/NextStep";
 import { Projects } from "@/components/Projects";
-import { Reveal } from "@/components/Reveal";
-import { useContent, usePersonImage, useSeo } from "@/lib/content-context";
+import { findPage, sectionIndex, visibleSections } from "@/lib/content";
+import { useContent, useSeo } from "@/lib/content-context";
 
 export function Home() {
   const { data } = useContent();
-  const current = data?.content.profile;
+  const page = data ? findPage(data.pages, "home") : undefined;
+
   useSeo(
-    "Alae Moussa Laachiri — Ingénieure IA & Data Science",
-    "Projets d'Alae Moussa Laachiri : détection d'intrusions, data warehousing, big data génomique et IA générative.",
-    current?.photo,
+    page?.seoTitle || data?.settings.seoTitle || "",
+    page?.seoDescription || data?.settings.seoDescription,
+    page?.ogImage || data?.settings.ogImage || data?.profile.photo,
   );
-  usePersonImage(current?.photo);
 
   if (!data) return null;
-  const { profile, projects } = data.content;
+  const { profile, projects } = data;
+  const sections = visibleSections(data.sections, "home");
+  const index = sectionIndex(sections);
 
   return (
     <>
-      <Hero profile={profile} />
-      <Projects items={projects} />
-
-      <section id="next" className="scroll-mt-24 border-b border-line">
-        <div className="wrap py-20 md:py-28">
-          <div className="grid items-end gap-10 border-t border-line pt-10 md:grid-cols-[1fr_auto]">
-            <Reveal>
-              <p className="eyebrow">
-                <span className="text-rose">—</span> Et ensuite
-              </p>
-              <h2 className="mt-4 font-display text-4xl leading-[0.98] md:text-6xl">
-                Vous voulez en savoir plus <br />
-                <span className="serif-italic text-rose">sur moi&nbsp;?</span>
-              </h2>
-              <p className="mt-5 max-w-md text-ink-soft">
-                Mon parcours, mes compétences et ma formation sont détaillés sur la page À propos.
-              </p>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
-                >
-                  À propos
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-rose hover:text-rose"
-                >
-                  Me contacter
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {sections.map((section) => {
+        if (section.key === "hero") {
+          return <Hero key={section.id} profile={profile} section={section} />;
+        }
+        if (section.key === "work") {
+          return (
+            <Projects
+              key={section.id}
+              items={projects}
+              section={section}
+              index={index.get(section.key) ?? ""}
+            />
+          );
+        }
+        if (section.key === "next") {
+          return <NextStep key={section.id} section={section} />;
+        }
+        return <CustomSection key={section.id} section={section} />;
+      })}
     </>
   );
 }

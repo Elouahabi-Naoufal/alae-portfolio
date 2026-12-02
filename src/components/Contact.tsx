@@ -1,8 +1,16 @@
-import type { Profile } from "@/lib/types";
+import type { Profile, Section as SectionRecord } from "@/lib/types";
 import { GithubIcon, LinkedinIcon, MailIcon, PhoneIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
-export function Contact({ profile }: { profile: Profile }) {
+export function Contact({
+  profile,
+  section,
+  index,
+}: {
+  profile: Profile;
+  section: SectionRecord;
+  index: string;
+}) {
   const methods = [
     { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: <MailIcon width={20} height={20} /> },
     { label: "Téléphone", value: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, "")}`, icon: <PhoneIcon width={20} height={20} /> },
@@ -15,18 +23,20 @@ export function Contact({ profile }: { profile: Profile }) {
       <div className="wrap py-20 md:py-28">
         <Reveal>
           <p className="eyebrow flex items-center gap-3">
-            <span className="text-rose">01</span>
+            <span className="text-rose">{index}</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden />
-            Contact
+            {section.eyebrow}
           </p>
           <h1 className="mt-4 font-display text-4xl leading-[0.98] md:text-6xl">
-            Travaillons <br />
-            <span className="serif-italic text-rose">ensemble.</span>
+            {section.title}
+            {section.titleAccent ? (
+              <>
+                <br />
+                <span className="serif-italic text-rose">{section.titleAccent}</span>
+              </>
+            ) : null}
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-soft">
-            Je recherche un stage de fin d'études (PFE) en IA, Data Science, Data Engineering ou BI à partir de
-            février 2027. N'hésitez pas à me contacter — je serais ravie d'échanger.
-          </p>
+          {section.intro ? <p className="mt-6 max-w-xl text-lg text-ink-soft">{section.intro}</p> : null}
           <a
             href={`mailto:${profile.email}`}
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"

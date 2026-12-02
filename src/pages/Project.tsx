@@ -7,10 +7,11 @@ import { NotFound } from "./NotFound";
 export function Project() {
   const { slug } = useParams<{ slug: string }>();
   const { data } = useContent();
-  const project = data?.content.projects.find((p) => p.slug === slug);
+  const project = data?.projects.find((p) => p.slug === slug);
 
+  const siteName = data?.settings.siteName;
   useSeo(
-    project ? `${project.title} — Alae Moussa Laachiri` : "Projet introuvable",
+    project ? `${project.title}${siteName ? ` — ${siteName}` : ""}` : "Projet introuvable",
     project?.summary,
   );
 

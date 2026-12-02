@@ -1,19 +1,27 @@
 import { Link } from "react-router-dom";
-import type { Project } from "@/lib/types";
+import type { Project, Section as SectionRecord } from "@/lib/types";
 import { ArrowUpRight, GithubIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
-export function Projects({ items }: { items: Project[] }) {
+export function Projects({
+  items,
+  section,
+  index,
+}: {
+  items: Project[];
+  section: SectionRecord;
+  index: string;
+}) {
   const sorted = [...items].sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order);
 
   return (
     <Section
       id="projets"
-      index="01"
-      eyebrow="Réalisations"
-      title="Projets phares"
-      intro="Des projets académiques menés de bout en bout, du traitement de la donnée à la mise en service."
+      index={index}
+      eyebrow={section.eyebrow}
+      title={section.title}
+      intro={section.intro}
       className="border-b border-line"
     >
       <div className="grid gap-6 md:grid-cols-2">

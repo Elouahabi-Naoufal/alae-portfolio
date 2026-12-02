@@ -1,13 +1,17 @@
-import type { Certification, Education as EducationItem } from "@/lib/types";
+import type { Certification, Education as EducationItem, Section as SectionRecord } from "@/lib/types";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
 export function Education({
   education,
   certifications,
+  section,
+  index,
 }: {
   education: EducationItem[];
   certifications: Certification[];
+  section: SectionRecord;
+  index: string;
 }) {
   const schools = [...education].sort((a, b) => a.order - b.order);
   const certs = [...certifications].sort((a, b) => a.order - b.order);
@@ -15,9 +19,10 @@ export function Education({
   return (
     <Section
       id="formation"
-      index="04"
-      eyebrow="Formation"
-      title="Diplômes & certifications"
+      index={index}
+      eyebrow={section.eyebrow}
+      title={section.title}
+      intro={section.intro}
       className="border-b border-line"
     >
       <div className="grid gap-12 md:grid-cols-2 md:gap-16">

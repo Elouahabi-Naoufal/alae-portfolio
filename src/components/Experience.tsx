@@ -1,17 +1,25 @@
-import type { Experience as ExperienceItem } from "@/lib/types";
+import type { Experience as ExperienceItem, Section as SectionRecord } from "@/lib/types";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
-export function Experience({ items }: { items: ExperienceItem[] }) {
+export function Experience({
+  items,
+  section,
+  index,
+}: {
+  items: ExperienceItem[];
+  section: SectionRecord;
+  index: string;
+}) {
   const sorted = [...items].sort((a, b) => a.order - b.order);
 
   return (
     <Section
       id="experience"
-      index="02"
-      eyebrow="Parcours"
-      title="Expérience professionnelle"
-      intro="Des stages où j'ai construit des systèmes réels, de la donnée à l'application."
+      index={index}
+      eyebrow={section.eyebrow}
+      title={section.title}
+      intro={section.intro}
       className="border-b border-line"
     >
       <ol className="relative border-l border-line pl-8 md:pl-10">

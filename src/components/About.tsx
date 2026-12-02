@@ -1,12 +1,28 @@
-import type { Profile } from "@/lib/types";
+import type { Profile, Section as SectionRecord } from "@/lib/types";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
-export function About({ profile }: { profile: Profile }) {
+export function About({
+  profile,
+  section,
+  index,
+}: {
+  profile: Profile;
+  section: SectionRecord;
+  index: string;
+}) {
   const paragraphs = profile.summary.split(/\n\s*\n/).filter(Boolean);
+  const search = section.items.find((item) => item.group === "recherche");
 
   return (
-    <Section id="apropos" index="01" eyebrow="À propos" title="Profil & démarche" as="h1" className="border-b border-line">
+    <Section
+      id="apropos"
+      index={index}
+      eyebrow={section.eyebrow}
+      title={section.title}
+      as="h1"
+      className="border-b border-line"
+    >
       <div className="grid gap-12 md:grid-cols-12">
         <div className="space-y-5 md:col-span-7">
           {paragraphs.map((p, i) => (
@@ -19,7 +35,7 @@ export function About({ profile }: { profile: Profile }) {
         <div className="md:col-span-5">
           <Reveal delay={120}>
             <div className="card p-7">
-              <p className="eyebrow">Compétences interpersonnelles</p>
+              <p className="eyebrow">{section.intro}</p>
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {profile.softSkills.map((skill) => (
                   <li
@@ -40,12 +56,14 @@ export function About({ profile }: { profile: Profile }) {
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
                   <dt className="text-muted">Disponibilité</dt>
-                  <dd className="text-right font-medium">Février 2027 · 4–6 mois</dd>
+                  <dd className="text-right font-medium">{profile.availability}</dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-muted">Recherche</dt>
-                  <dd className="text-right font-medium">Stage PFE — IA / Data</dd>
-                </div>
+                {search ? (
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted">{search.label ?? ""}</dt>
+                    <dd className="text-right font-medium">{search.value ?? ""}</dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
           </Reveal>

@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import type { Profile } from "@/lib/types";
+import type { Profile, Section } from "@/lib/types";
 import { ArrowDown, GithubIcon, LinkedinIcon, MailIcon, MapPinIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
-export function Hero({ profile }: { profile: Profile }) {
+export function Hero({ profile, section }: { profile: Profile; section: Section }) {
   const initials = profile.name
     .split(" ")
     .map((w) => w[0])
@@ -71,19 +71,23 @@ export function Hero({ profile }: { profile: Profile }) {
 
           <Reveal delay={320}>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#projets"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
-              >
-                Découvrir mes projets
-              </a>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-rose hover:text-rose"
-              >
-                Me contacter
-                <ArrowDown width={16} height={16} />
-              </Link>
+              {section.ctaLabel && section.ctaHref ? (
+                <a
+                  href={section.ctaHref}
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
+                >
+                  {section.ctaLabel}
+                </a>
+              ) : null}
+              {section.secondaryLabel && section.secondaryHref ? (
+                <Link
+                  to={section.secondaryHref}
+                  className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-rose hover:text-rose"
+                >
+                  {section.secondaryLabel}
+                  <ArrowDown width={16} height={16} />
+                </Link>
+              ) : null}
             </div>
           </Reveal>
         </div>

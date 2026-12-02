@@ -1,24 +1,23 @@
 import { Link } from "react-router-dom";
-import type { Profile } from "@/lib/types";
+import type { NavItem, Profile, Settings } from "@/lib/types";
+import { formatCopyright } from "@/lib/content";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 
-const LINKS = [
-  { to: "/", label: "Work" },
-  { to: "/about", label: "About" },
-  { to: "/blog", label: "Writing" },
-  { to: "/contact", label: "Contact" },
-  { to: "/cv", label: "CV" },
-];
-
-export function Footer({ profile }: { profile: Profile }) {
-  const year = new Date().getFullYear();
-
+export function Footer({
+  profile,
+  settings,
+  items,
+}: {
+  profile: Profile;
+  settings: Settings;
+  items: NavItem[];
+}) {
   return (
     <footer className="bg-surface">
       <div className="wrap py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-display text-2xl">{profile.name}</p>
+            <p className="font-display text-2xl">{settings.siteName || profile.name}</p>
             <p className="mt-3 max-w-xs text-sm text-ink-soft">
               {profile.title}. {profile.tagline}
             </p>
@@ -54,11 +53,22 @@ export function Footer({ profile }: { profile: Profile }) {
           <nav className="md:col-span-4 md:col-start-8" aria-label="Navigation de pied de page">
             <p className="eyebrow">Navigation</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-              {LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="text-ink-soft transition-colors hover:text-rose">
-                    {link.label}
-                  </Link>
+              {items.map((item) => (
+                <li key={item.id}>
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-ink-soft transition-colors hover:text-rose"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link to={item.href} className="text-ink-soft transition-colors hover:text-rose">
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -66,10 +76,8 @@ export function Footer({ profile }: { profile: Profile }) {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center">
-          <p>
-            © {year} {profile.name}. Tous droits réservés.
-          </p>
-          <p>Conçu avec React, Vite, Tailwind CSS &amp; PocketBase.</p>
+          {settings.copyright ? <p>{formatCopyright(settings)}</p> : null}
+          {settings.footerNote ? <p>{settings.footerNote}</p> : null}
         </div>
       </div>
     </footer>

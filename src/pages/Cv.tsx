@@ -1,17 +1,35 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { findPage, visibleSections } from "@/lib/content";
 import { useContent, useSeo } from "@/lib/content-context";
-import type { Certification, Education, Experience, Language, Profile, SkillGroup } from "@/lib/types";
+import type {
+  Certification,
+  Education,
+  Experience,
+  Language,
+  Profile,
+  Section,
+  SkillGroup,
+} from "@/lib/types";
 
 export function Cv() {
   const { data } = useContent();
-  useSeo("CV — Alae Moussa Laachiri", "CV d'Alae Moussa Laachiri — IA & Sciences des Données.");
+  const page = data ? findPage(data.pages, "cv") : undefined;
+  const section = data
+    ? visibleSections(data.sections, "cv").find((item) => item.key === "viewer")
+    : undefined;
 
-  if (!data) return null;
-  const { cvs, profile, experience, education, skills, certifications, languages } = data.content;
+  useSeo(
+    page?.seoTitle || data?.settings.seoTitle || "",
+    page?.seoDescription || data?.settings.seoDescription,
+    page?.ogImage || data?.settings.ogImage,
+  );
+
+  if (!data || !section) return null;
+  const { cvs, profile, experience, education, skills, certifications, languages } = data;
   const hasPdf = Boolean(cvs.en || cvs.fr);
 
-  if (hasPdf) return <PdfCv cvs={cvs} name={profile.name} />;
+  if (hasPdf) return <PdfCv cvs={cvs} name={profile.name} section={section} />;
   return (
     <HtmlCv
       profile={profile}
@@ -20,11 +38,20 @@ export function Cv() {
       skills={skills}
       certifications={certifications}
       languages={languages}
+      section={section}
     />
   );
 }
 
-function PdfCv({ cvs, name }: { cvs: { en?: string; fr?: string }; name: string }) {
+function PdfCv({
+  cvs,
+  name,
+  section,
+}: {
+  cvs: { en?: string; fr?: string };
+  name: string;
+  section: Section;
+}) {
   const [lang, setLang] = useState<"en" | "fr">(cvs.fr && !cvs.en ? "fr" : "en");
   const src = cvs[lang]!;
   const labels = { en: "English", fr: "Français" };
@@ -34,8 +61,8 @@ function PdfCv({ cvs, name }: { cvs: { en?: string; fr?: string }; name: string 
       <div className="wrap py-16 md:py-20">
         <div className="flex flex-col gap-5 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow">Curriculum vitæ</p>
-            <h1 className="mt-3 font-display text-5xl md:text-6xl">CV</h1>
+            <p className="eyebrow">{section.eyebrow}</p>
+            <h1 className="mt-3 font-display text-5xl md:text-6xl">{section.title}</h1>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex overflow-hidden rounded-full border border-line-strong" role="group" aria-label="Langue du CV">
@@ -83,6 +110,7 @@ function HtmlCv({
   skills,
   certifications,
   languages,
+  section,
 }: {
   profile: Profile;
   experience: Experience[];
@@ -90,6 +118,7 @@ function HtmlCv({
   skills: SkillGroup[];
   certifications: Certification[];
   languages: Language[];
+  section: Section;
 }) {
   const jobs = [...experience].sort((a, b) => a.order - b.order);
   const schools = [...education].sort((a, b) => a.order - b.order);
@@ -102,8 +131,8 @@ function HtmlCv({
       <div className="wrap py-16 md:py-20">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="eyebrow">Curriculum vitæ</p>
-            <h1 className="mt-3 font-display text-5xl">CV</h1>
+            <p className="eyebrow">{section.eyebrow}</p>
+            <h1 className="mt-3 font-display text-5xl">{section.title}</h1>
           </div>
           <button
             type="button"

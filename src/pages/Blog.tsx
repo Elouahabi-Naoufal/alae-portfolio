@@ -1,15 +1,27 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
+import { findPage, visibleSections } from "@/lib/content";
 import { useContent, useSeo } from "@/lib/content-context";
 import { formatDate } from "@/lib/format";
 
 export function Blog() {
   const { data } = useContent();
-  useSeo("Écrits — Alae Moussa Laachiri", "Articles et notes techniques sur la data, l'IA et l'ingénierie.");
+  const page = data ? findPage(data.pages, "blog") : undefined;
+  const section = data
+    ? visibleSections(data.sections, "blog").find((item) => item.key === "list")
+    : undefined;
 
-  if (!data) return null;
-  const articles = [...data.content.articles].sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+  useSeo(
+    page?.seoTitle || data?.settings.seoTitle || "",
+    page?.seoDescription || data?.settings.seoDescription,
+    page?.ogImage || data?.settings.ogImage,
+  );
+
+  if (!data || !section) return null;
+  const articles = [...data.articles].sort((a, b) =>
+    (b.publishedAt || "").localeCompare(a.publishedAt || ""),
+  );
 
   return (
     <section className="scroll-mt-24 border-b border-line">
@@ -18,12 +30,12 @@ export function Blog() {
           <p className="eyebrow flex items-center gap-3">
             <span className="text-rose">01</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden />
-            Écrits
+            {section.eyebrow}
           </p>
-          <h1 className="mt-4 font-display text-5xl md:text-6xl">Articles</h1>
-          <p className="mt-5 max-w-2xl text-lg text-ink-soft">
-            Notes techniques et retours d'expérience sur la donnée, l'IA et l'ingénierie.
-          </p>
+          <h1 className="mt-4 font-display text-5xl md:text-6xl">{section.title}</h1>
+          {section.intro ? (
+            <p className="mt-5 max-w-2xl text-lg text-ink-soft">{section.intro}</p>
+          ) : null}
         </Reveal>
 
         {articles.length === 0 ? (

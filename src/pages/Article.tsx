@@ -7,13 +7,16 @@ import { NotFound } from "./NotFound";
 export function Article() {
   const { slug } = useParams<{ slug: string }>();
   const { data } = useContent();
-  const article = data?.content.articles.find((a) => a.slug === slug);
+  const article = data?.articles.find((a) => a.slug === slug);
   const related = article?.projectSlug
-    ? data?.content.projects.find((p) => p.slug === article.projectSlug)
+    ? data?.projects.find((p) => p.slug === article.projectSlug)
     : undefined;
 
+  const siteName = data?.settings.siteName;
   useSeo(
-    article ? `${article.seoTitle || article.title} — Alae Moussa Laachiri` : "Article introuvable",
+    article
+      ? `${article.seoTitle || article.title}${siteName ? ` — ${siteName}` : ""}`
+      : "Article introuvable",
     article?.seoDescription || article?.excerpt,
   );
 
