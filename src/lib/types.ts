@@ -87,6 +87,7 @@ export interface Certification {
   issuer: string;
   year: string;
   order: number;
+  pdf?: string;
 }
 
 export interface Language {

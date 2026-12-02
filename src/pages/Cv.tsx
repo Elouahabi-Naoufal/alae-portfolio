@@ -196,12 +196,26 @@ function HtmlCv({
 
           <Block title="Certifications">
             <ul className="space-y-1 text-sm text-ink-soft">
-              {certs.map((cert) => (
-                <li key={cert.name}>
-                  {cert.name} — {cert.issuer}
-                  {cert.year ? ` (${cert.year})` : ""}
-                </li>
-              ))}
+              {certs.map((cert) => {
+                const label = `${cert.name} — ${cert.issuer}${cert.year ? ` (${cert.year})` : ""}`;
+                return (
+                  <li key={cert.name}>
+                    {cert.pdf ? (
+                      <a
+                        href={cert.pdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`Ouvrir le certificat ${cert.name} (PDF)`}
+                        className="underline decoration-line underline-offset-4 transition-colors hover:text-rose hover:decoration-rose"
+                      >
+                        {label} ↗
+                      </a>
+                    ) : (
+                      label
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </Block>
 

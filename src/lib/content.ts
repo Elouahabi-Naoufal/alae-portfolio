@@ -141,12 +141,16 @@ const mapEducation = (r: Rec): Education => ({
   order: num(r.order),
 });
 
-const mapCertification = (r: Rec): Certification => ({
-  name: str(r.name),
-  issuer: str(r.issuer),
-  year: str(r.year),
-  order: num(r.order),
-});
+const mapCertification = (r: Rec): Certification => {
+  const pdf = fileUrl("certifications", r, r.pdf);
+  return {
+    name: str(r.name),
+    issuer: str(r.issuer),
+    year: str(r.year),
+    order: num(r.order),
+    ...(pdf ? { pdf } : {}),
+  };
+};
 
 const mapLanguage = (r: Rec): Language => ({
   name: str(r.name),
