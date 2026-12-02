@@ -1,6 +1,6 @@
 /**
- * Adds the image-metadata fields used for SEO to the `profile` collection
- * (and `projects` cover images). Idempotent: existing fields are left alone.
+ * Adds the image-metadata fields used for SEO to the `profile` collection.
+ * Idempotent: existing fields are left alone.
  *
  *   PB_URL=https://pal.naoufalelouahabi.com \
  *   PB_SUPERUSER_EMAIL=... PB_SUPERUSER_PASSWORD=... \
@@ -22,7 +22,6 @@ const text = (name) => ({ name, type: "text", required: false });
 
 /** Fields that make an image indexable: alt, title and a visible caption. */
 const IMAGE_META = [text("photoAlt"), text("photoTitle"), text("photoCaption")];
-const COVER_META = [text("coverImageAlt"), text("coverImageCaption")];
 
 async function addFields(collectionName, fields) {
   let collection;
@@ -52,7 +51,6 @@ async function main() {
   console.log(`→ ${url}`);
   await pb.collection("_superusers").authWithPassword(email, password);
   await addFields("profile", IMAGE_META);
-  await addFields("projects", COVER_META);
   console.log("\n✓ Done. Edit the fields in the PocketBase admin (profile → photoAlt …).");
 }
 

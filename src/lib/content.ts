@@ -52,13 +52,6 @@ function fileUrl(collection: string, record: Rec, field: unknown): string | unde
   return `${pb.baseUrl}/api/files/${collection}/${record.id}/${field}`;
 }
 
-function fileUrls(collection: string, record: Rec, field: unknown): string[] {
-  if (!Array.isArray(field)) return [];
-  return field
-    .filter((name): name is string => typeof name === "string" && !!name)
-    .map((name) => `${pb.baseUrl}/api/files/${collection}/${record.id}/${name}`);
-}
-
 function mapProfile(r: Rec): Profile {
   return {
     name: str(r.name),
@@ -90,10 +83,8 @@ const mapExperience = (r: Rec): Experience => ({
 });
 
 function mapProject(r: Rec): Project {
-  const coverImage = fileUrl("projects", r, r.coverImage);
   return {
     slug: str(r.slug),
-    num: str(r.num),
     title: str(r.title),
     category: str(r.category),
     org: str(r.org),
@@ -111,22 +102,16 @@ function mapProject(r: Rec): Project {
           .map((step) => ({ title: String(step.title), body: String(step.body) }))
       : [],
     tech: arr(r.tech),
-    cover: str(r.cover),
     featured: bool(r.featured),
     published: bool(r.published, true),
     link: str(r.link),
     repo: str(r.repo),
     github: str(r.github),
-    ...(coverImage ? { coverImage } : {}),
-    coverImageAlt: str(r.coverImageAlt),
-    coverImageCaption: str(r.coverImageCaption),
-    images: fileUrls("projects", r, r.images),
     order: num(r.order),
   };
 }
 
 function mapArticle(r: Rec): Article {
-  const coverImage = fileUrl("articles", r, r.coverImage);
   return {
     slug: str(r.slug),
     title: str(r.title),
@@ -135,12 +120,10 @@ function mapArticle(r: Rec): Article {
     tags: arr(r.tags),
     category: str(r.category),
     readingTime: str(r.readingTime),
-    featured: bool(r.featured),
     publishedAt: str(r.publishedAt),
     seoTitle: str(r.seoTitle),
     seoDescription: str(r.seoDescription),
     projectSlug: str(r.projectSlug),
-    ...(coverImage ? { coverImage } : {}),
   };
 }
 
@@ -183,7 +166,6 @@ function mapSettings(r: Rec): Settings {
   const ogImage = fileUrl("settings", r, r.ogImage);
   return {
     siteName: str(r.siteName),
-    siteTagline: str(r.siteTagline),
     seoTitle: str(r.seoTitle),
     seoDescription: str(r.seoDescription),
     footerNote: str(r.footerNote),

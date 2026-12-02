@@ -31,7 +31,6 @@ export interface Experience {
 
 export interface Project {
   slug: string;
-  num: string;
   title: string;
   category: string;
   org: string;
@@ -45,16 +44,11 @@ export interface Project {
   metrics: string[];
   approach: { title: string; body: string }[];
   tech: string[];
-  cover: string;
   featured: boolean;
   published: boolean;
   link: string;
   repo: string;
   github: string;
-  coverImage?: string;
-  coverImageAlt: string;
-  coverImageCaption: string;
-  images: string[];
   order: number;
 }
 
@@ -66,12 +60,10 @@ export interface Article {
   tags: string[];
   category: string;
   readingTime: string;
-  featured: boolean;
   publishedAt: string;
   seoTitle: string;
   seoDescription: string;
   projectSlug: string;
-  coverImage?: string;
 }
 
 export type CvFiles = { en?: string; fr?: string };
@@ -116,7 +108,6 @@ export type ThemeColors = {
 
 export type Settings = {
   siteName: string;
-  siteTagline: string;
   seoTitle: string;
   seoDescription: string;
   footerNote: string;

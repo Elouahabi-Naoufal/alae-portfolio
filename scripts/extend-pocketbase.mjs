@@ -25,29 +25,20 @@ const text = (name) => ({ name, type: "text", required: false });
 const editor = (name) => ({ name, type: "editor", required: false });
 const jsonf = (name) => ({ name, type: "json", required: false, maxSize: 0 });
 const boolf = (name) => ({ name, type: "bool", required: false });
-const numf = (name) => ({ name, type: "number", required: false });
 const datef = (name) => ({ name, type: "date", required: false });
 const urlf = (name) => ({ name, type: "url", required: false });
-
-const FILE_IMAGE = { type: "file", required: false, maxSelect: 1, maxSize: 5242880, mimeTypes: ["image/jpeg", "image/png", "image/webp"] };
 
 // Fields Naoufal's projects carry and Alae's did not.
 const PROJECT_FIELDS = [
   text("slug"),
-  text("num"),
   text("org"),
   text("context"),
   text("architecture"),
   jsonf("features"),
   jsonf("metrics"),
   jsonf("approach"),
-  text("cover"),
   boolf("published"),
   urlf("github"),
-  { name: "coverImage", ...FILE_IMAGE },
-  text("coverImageAlt"),
-  text("coverImageCaption"),
-  { name: "images", type: "file", required: false, maxSelect: 20, maxSize: 5242880, mimeTypes: ["image/jpeg", "image/png", "image/webp"] },
 ];
 
 const ARTICLES_FIELDS = [
@@ -55,22 +46,17 @@ const ARTICLES_FIELDS = [
   text("slug"),
   text("excerpt"),
   editor("content"),
-  text("coverImage"),
   jsonf("tags"),
   text("category"),
   text("readingTime"),
-  { name: "status", type: "select", required: false, maxSelect: 1, values: ["published", "draft"] },
-  boolf("featured"),
   datef("publishedAt"),
   text("seoTitle"),
   text("seoDescription"),
   text("projectSlug"),
-  { name: "images", type: "file", required: false, maxSelect: 20, maxSize: 5242880, mimeTypes: ["image/jpeg", "image/png", "image/webp"] },
 ];
 
 const CVS_FIELDS = [
   { name: "language", type: "select", required: false, maxSelect: 1, values: ["en", "fr"] },
-  text("label"),
   { name: "pdf", type: "file", required: false, maxSelect: 1, maxSize: 10485760, mimeTypes: ["application/pdf"] },
 ];
 

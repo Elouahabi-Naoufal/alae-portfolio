@@ -46,7 +46,6 @@ const imagef = (name) => ({
 
 const SETTINGS_FIELDS = [
   text("siteName"),
-  text("siteTagline"),
   text("seoTitle"),
   text("seoDescription"),
   text("footerNote"),
@@ -117,7 +116,6 @@ const SECTIONS_FIELDS = [
 
 const SETTINGS = {
   siteName: "Alae Moussa Laachiri",
-  siteTagline: "De la donnée brute à la décision.",
   seoTitle: "Alae Moussa Laachiri — Ingénieure IA & Data Science",
   seoDescription:
     "Portfolio d'Alae Moussa Laachiri, élève ingénieure en Intelligence Artificielle et Sciences des Données à l'EMSI Tanger. Pipelines ETL, data warehouses, Machine Learning et IA générative (RAG).",
