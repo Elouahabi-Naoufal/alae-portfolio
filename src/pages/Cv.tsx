@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { CertificateViewer, useCertificateViewer } from "@/components/CertificateViewer";
 import { findPage, visibleSections } from "@/lib/content";
 import { useContent, useSeo } from "@/lib/content-context";
 import type {
@@ -125,6 +126,7 @@ function HtmlCv({
   const groups = [...skills].sort((a, b) => a.order - b.order);
   const certs = [...certifications].sort((a, b) => a.order - b.order);
   const langs = [...languages].sort((a, b) => a.order - b.order);
+  const viewer = useCertificateViewer();
 
   return (
     <section className="scroll-mt-24 border-b border-line">
@@ -201,15 +203,14 @@ function HtmlCv({
                 return (
                   <li key={cert.name}>
                     {cert.pdf ? (
-                      <a
-                        href={cert.pdf}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={`Ouvrir le certificat ${cert.name} (PDF)`}
-                        className="underline decoration-line underline-offset-4 transition-colors hover:text-rose hover:decoration-rose"
+                      <button
+                        type="button"
+                        onClick={() => viewer.open(cert)}
+                        title={`Voir le certificat ${cert.name} (PDF)`}
+                        className="text-left underline decoration-line underline-offset-4 transition-colors hover:text-rose hover:decoration-rose"
                       >
-                        {label} ↗
-                      </a>
+                        {label} <span className="text-rose">· PDF</span>
+                      </button>
                     ) : (
                       label
                     )}
@@ -232,6 +233,7 @@ function HtmlCv({
           </Link>
         </p>
       </div>
+      <CertificateViewer cert={viewer.active} onClose={viewer.close} />
     </section>
   );
 }

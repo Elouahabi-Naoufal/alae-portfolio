@@ -1,4 +1,5 @@
 import type { Certification, Education as EducationItem, Section as SectionRecord } from "@/lib/types";
+import { CertificateViewer, useCertificateViewer } from "./CertificateViewer";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
@@ -15,6 +16,7 @@ export function Education({
 }) {
   const schools = [...education].sort((a, b) => a.order - b.order);
   const certs = [...certifications].sort((a, b) => a.order - b.order);
+  const viewer = useCertificateViewer();
 
   return (
     <Section
@@ -47,28 +49,27 @@ export function Education({
               <Reveal key={`${cert.name}-${i}`} delay={i * 50}>
                 <li>
                   {cert.pdf ? (
-                    <a
-                      href={cert.pdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`Ouvrir le certificat ${cert.name} (PDF)`}
-                      className="card group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:border-rose"
+                    <button
+                      type="button"
+                      onClick={() => viewer.open(cert)}
+                      title={`Voir le certificat ${cert.name} (PDF)`}
+                      className="card group flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:border-rose"
                     >
-                      <div>
-                        <p className="font-medium underline decoration-line underline-offset-4 transition-colors group-hover:decoration-rose">
+                      <span>
+                        <span className="block font-medium underline decoration-line underline-offset-4 transition-colors group-hover:decoration-rose">
                           {cert.name}
-                        </p>
-                        <p className="text-sm text-muted">{cert.issuer}</p>
-                      </div>
+                        </span>
+                        <span className="block text-sm text-muted">{cert.issuer}</span>
+                      </span>
                       <span className="flex shrink-0 items-center gap-2">
                         {cert.year ? (
                           <span className="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs text-ink-soft">
                             {cert.year}
                           </span>
                         ) : null}
-                        <span className="text-xs font-medium text-rose">PDF ↗</span>
+                        <span className="text-xs font-medium text-rose">PDF</span>
                       </span>
-                    </a>
+                    </button>
                   ) : (
                     <div className="card flex items-center justify-between gap-4 px-5 py-4">
                       <div>
@@ -86,6 +87,7 @@ export function Education({
           </ul>
         </div>
       </div>
+      <CertificateViewer cert={viewer.active} onClose={viewer.close} />
     </Section>
   );
 }
