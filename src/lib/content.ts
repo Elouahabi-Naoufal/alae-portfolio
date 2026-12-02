@@ -26,8 +26,14 @@ const arr = (v: unknown): string[] =>
 type Rec = Record<string, unknown> & { id: string; collectionId?: string };
 
 async function fetchAll(collection: string, sort = "order"): Promise<Rec[]> {
-  const records = await pb.collection(collection).getFullList({ sort, requestKey: null });
-  return records as unknown as Rec[];
+  try {
+    const records = await pb.collection(collection).getFullList({ sort, requestKey: null });
+    return records as unknown as Rec[];
+  } catch (error) {
+    // A single bad collection must not blank the whole site.
+    console.warn(`[content] collection "${collection}" unavailable`, error);
+    return [];
+  }
 }
 
 function filesUrl(collection: string, record: Rec, field: string): string[] {
@@ -173,7 +179,7 @@ export async function loadPortfolio(): Promise<LoadResult> {
         fetchAll("education"),
         fetchAll("certifications"),
         fetchAll("languages"),
-        fetchAll("cvs"),
+        fetchAll("cvs", "language"),
       ]);
 
     const cvs: CvFiles = {};
